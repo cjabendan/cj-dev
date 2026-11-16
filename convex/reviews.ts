@@ -1,5 +1,5 @@
-import { query, mutation } from "./_generated/server";
-import { v, GenericId } from "convex/values";
+import { type GenericId, v } from "convex/values";
+import { mutation, query } from "./_generated/server";
 
 /**
  * Live Query: Fetches the 3-5 highlighted recommendations
@@ -9,9 +9,9 @@ export const getRecentReviews = query({
   handler: async (ctx) => {
     const allRecords = await ctx.db.query("reviews").order("desc").collect();
 
-    const highlightedRecords = allRecords.filter(
-      (rec) => rec.status === "approved" && rec.highlight === true
-    ).slice(0, 5);
+    const highlightedRecords = allRecords
+      .filter((rec) => rec.status === "approved" && rec.highlight === true)
+      .slice(0, 5);
 
     return Promise.all(
       highlightedRecords.map(async (rec) => {
@@ -33,7 +33,7 @@ export const getRecentReviews = query({
           content: rec.content,
           avatar: avatarUrl,
         };
-      })
+      }),
     );
   },
 });
@@ -88,16 +88,14 @@ export const submitReview = mutation({
   },
   handler: async (ctx, args) => {
     const cleanEmail = args.email.trim().toLowerCase();
-    
+
     // REUSED LOGIC: Look up the profile using our internal database check parameters
     const existingReview = await ctx.db
       .query("reviews")
       .filter((q) => q.eq(q.field("email"), cleanEmail))
       .first();
 
-    const newAvatarStorageId = args.avatarStorageId
-      ? (args.avatarStorageId as GenericId<"_storage">)
-      : undefined;
+    const newAvatarStorageId = args.avatarStorageId ? (args.avatarStorageId as GenericId<"_storage">) : undefined;
 
     if (existingReview) {
       // Clear out the old avatar asset from file storage if it exists
@@ -114,10 +112,10 @@ export const submitReview = mutation({
         name: args.name,
         title: args.title,
         content: args.content,
-        avatarStorageId: newAvatarStorageId, 
-        status: "pending",                  
-        highlight: false,                   
-        createdAt: Date.now(),              
+        avatarStorageId: newAvatarStorageId,
+        status: "pending",
+        highlight: false,
+        createdAt: Date.now(),
       });
     } else {
       // No match found: Safely insert a brand new entry document

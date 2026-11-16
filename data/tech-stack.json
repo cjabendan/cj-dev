@@ -36,6 +36,8 @@
     "skills": [
       { "name": "Git", "icon": "/icons/git.svg" },
       { "name": "GitHub", "icon": "/icons/github-dark.svg" },
+      { "name": "Biome", "icon": "/icons/biome.svg" },
+      { "name": "NPM", "icon": "/icons/npm.svg" },
       { "name": "VS Code", "icon": "/icons/vscode.svg" },
       { "name": "Trello", "icon": "/icons/trello-icon.svg" },
       { "name": "Discord", "icon": "/icons/discord.svg" },

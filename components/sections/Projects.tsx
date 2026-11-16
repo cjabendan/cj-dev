@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 import projects from "@/data/projects.json";
 import techStack from "@/data/tech-stack.json";
 import ProjectCard from "../cards/ProjectCard";
 
-const FEATURED_PROJECTS = projects
-  .filter((project) => project.feature === "true")
-  .sort((a, b) => b.id - a.id);
+const FEATURED_PROJECTS = projects.filter((project) => project.feature === "true").sort((a, b) => b.id - a.id);
 
 const TECH_ICON_MAP = techStack.reduce(
   (acc, category) => {
@@ -44,7 +42,7 @@ export default function Projects() {
             className="max-w-[340px] md:max-w-none md:w-[calc(50%-0.5rem)] xl:w-full shrink-0 snap-center"
             titleClassName="font-semibold text-base"
             descriptionClassName="text-sm"
-             iconClassName="w-3.5 h-3.5"
+            iconClassName="w-3.5 h-3.5"
           />
         ))}
       </div>

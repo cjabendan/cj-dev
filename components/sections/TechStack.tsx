@@ -1,8 +1,8 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import techData from "@/data/tech-stack.json";
 
 export default function TechStack() {
@@ -27,9 +27,7 @@ export default function TechStack() {
       <div className="flex flex-col gap-6">
         {displayData.map((group) => (
           <div key={group.category} className="space-y-3">
-            <h4 className="text-xs font-semibold text-muted-foreground uppercase">
-              {group.category}
-            </h4>
+            <h4 className="text-xs font-semibold text-muted-foreground uppercase">{group.category}</h4>
             <div className="flex flex-wrap gap-2">
               {group.skills.map((skill) => (
                 <div
@@ -43,9 +41,7 @@ export default function TechStack() {
                     height={16}
                     style={{ width: "16px", height: "16px" }}
                     className={`opacity-80 hover:opacity-100 object-contain ${
-                      skill.name === "GitHub" || skill.name === "Expo"
-                        ? "dark:invert"
-                        : ""
+                      skill.name === "GitHub" || skill.name === "Expo" ? "dark:invert" : ""
                     }`}
                   />
                   <p className="text-xs">{skill.name}</p>

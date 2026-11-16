@@ -1,10 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
 import Image from "next/image";
-import Skeleton from "../ui/Skeleton";
+import { useRef, useState } from "react";
 import galleryData from "@/data/gallery.json";
 import ScrollButton from "../ui/ScrollButton";
+import Skeleton from "../ui/Skeleton";
 
 const SORTED_GALLERY = [...galleryData].sort((a, b) => b.id - a.id);
 
@@ -15,10 +15,7 @@ export default function PersonalGallery() {
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const scrollAmount =
-        direction === "left"
-          ? -scrollRef.current.clientWidth
-          : scrollRef.current.clientWidth;
+      const scrollAmount = direction === "left" ? -scrollRef.current.clientWidth : scrollRef.current.clientWidth;
 
       scrollRef.current.scrollBy({
         left: scrollAmount,
@@ -30,22 +27,12 @@ export default function PersonalGallery() {
   return (
     <section className="relative mt-6 px-4 w-full overflow-hidden">
       <div className="flex items-center gap-8 mb-8">
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight">
-          Personal Gallery
-        </h2>
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight">Personal Gallery</h2>
       </div>
 
       <div className="relative w-full">
-        <ScrollButton
-          direction="left"
-          onClick={() => handleScroll("left")}
-          className="hidden md:flex"
-        />
-        <ScrollButton
-          direction="right"
-          onClick={() => handleScroll("right")}
-          className="hidden md:flex"
-        />
+        <ScrollButton direction="left" onClick={() => handleScroll("left")} className="hidden md:flex" />
+        <ScrollButton direction="right" onClick={() => handleScroll("right")} className="hidden md:flex" />
 
         <div
           ref={scrollRef}
@@ -60,18 +47,14 @@ export default function PersonalGallery() {
                 className="relative w-full h-[80vw] max-h-[450px] md:h-[162px] md:w-[162px] flex-shrink-0 overflow-hidden border border-gray-100 dark:border-gray-900 rounded-sm group snap-center sm:snap-start bg-muted"
               >
                 {/* Skeleton Loader */}
-                {isImgLoading && (
-                  <Skeleton className="absolute inset-0 w-full h-full rounded-none z-10" />
-                )}
+                {isImgLoading && <Skeleton className="absolute inset-0 w-full h-full rounded-none z-10" />}
                 <Image
                   src={`/images/gallery/${img.src}`}
                   alt={img.alt}
                   fill
                   priority={index < 2}
                   sizes="(max-width: 640px) 100vw, 162px"
-                  onLoad={() =>
-                    setLoadedImages((prev) => ({ ...prev, [img.id]: true }))
-                  }
+                  onLoad={() => setLoadedImages((prev) => ({ ...prev, [img.id]: true }))}
                   className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.02] ${
                     isImgLoading ? "opacity-0" : "opacity-100"
                   }`}
