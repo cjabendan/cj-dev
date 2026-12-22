@@ -21,7 +21,7 @@ export default function ExperienceCard({ exp, hasMultipleRoles }: ExperienceCard
   return (
     <div className="relative flex flex-col gap-4">
       {hasMultipleRoles && (
-        <div className="absolute -left-[30.3px] top-1.5 w-3 h-3 bg-[var(--background)] border-1 border-gray-300 dark:border-gray-700 transition-colors rounded-full " />
+        <div className="absolute -left-[30.3px] top-1.5 w-3 h-3 bg-[var(--background)] border-1 border-gray-400 dark:border-gray-700 transition-colors rounded-full " />
       )}
 
       {/* Role & Duration */}

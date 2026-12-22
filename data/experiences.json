@@ -11,9 +11,9 @@
     "duration": "4 mos",
     "location": "Minglanilla, Cebu, Philippines",
     "description": [
-      "Pioneered the preliminary capstone desktop application architecture to deliver streamlined record management for community (purok) stakeholders.",
-      "Engineered full-stack Java applications integrated with MySQL relational databases in NetBeans. Standardized backend data persistence using optimized SQL queries, while implementing Swing-based user interfaces to handle concurrent data input workflows.",
-      "Architected an automated record system that replaced manual record-keeping processes in the community. Integrated a document generator feature to facilitate the creation of standardized documents and certifications."
+      "Architected a desktop record management system to streamline administrative data handling for local community stakeholders.",
+      "Built full-stack Java applications backed by relational databases, optimizing data queries and designing responsive user interfaces for concurrent data entry.",
+      "Eliminated manual record-keeping bottlenecks by automating data workflows and integrating a dynamic document generator for standardized community certifications."
     ],
     "skills": [
       "Software Development",
@@ -35,11 +35,11 @@
     "duration": "6 mos",
     "location": "Minglanilla, Cebu, Philippines",
     "description": [
-      "Pioneered the overall development of our capstone project, School Guidance Record Management System (SGRMS) for MASCI's guidance office.",
-      "Architected full-stack web application, utilizing Laravel and Blade templating engines backed by relational database (MySQL) architectures. Hardened application security by integrating google's auth, One-Time Passwords (OTP) and Role-Based Access Controls (RBAC), while optimizing the system performance for high-concurrency workloads.",
-      "Designed and integrated a guidance assistant (Gabby) leveraging a Retrieval-Augmented Generation (RAG) pipeline powered by Ollama and Pinecone vector stores. Automated context ingestion from institutional documents (txt/pdf) to deliver real-time, context-aware responses related to student inquiries, significantly lowering support desk response times.",
-      "Implemented a real-time chat interface for the system users, enabling students and parents to interact with the guidance staff through a responsive web interface. Integrated WebSocket communications via Laravel Echo alongside dynamic Livewire components to enable instant messaging and real-time content updates, significantly enhancing user engagement.",
-      "Assisted co-developers with their tasks and provided guidance on best practices for utilizing codebase structures effectively. Led as the main quality assurance personnel to ensure the delivery of high-quality software components."
+      "Led end-to-end development of a full-stack School Guidance Record Management System to modernize student support operations.",
+      "Engineered scalable web architectures with multi-factor authentication, role-based access control (RBAC), and optimized database performance for high-concurrency traffic.",
+      "Built an AI-powered virtual assistant using Retrieval-Augmented Generation (RAG) and automated document ingestion to deliver instant, context-aware answers and reduce support desk response times.",
+      "Developed a real-time messaging interface enabling instant communication and live updates between students, parents, and guidance staff.",
+      "Directed quality assurance testing and mentored co-developers on codebase architecture and clean coding standards to ensure reliable software delivery."
     ],
     "skills": [
       "Laravel",
@@ -63,15 +63,16 @@
     "duration": "6 mos",
     "location": "Minglanilla, Cebu, Philippines",
     "description": [
-      "Pioneered the student engineering project delivery framework to drive structured Agile execution across capstone development cycles for our capstone project.",
-      "Directed cross-functional development and research teams through feature scoping, sprint planning, and backlog refinement. Formulated complete Software Requirements Specifications (SRS), system architecture flowcharts, and SDLC roadmaps while conducting daily standups with the development team to identify operational risks and mitigate technical bottlenecks.",
-      "Lead the successful delivery of final capstone software projects from ideation to production-ready deployment. Managed feedback loops with capstone and faculty advisors and quality feedbacks, achieving 100% on-time milestone delivery aligned with institutional standards."
+      "Established an Agile project delivery framework to drive structured execution across multi-phase software development cycles.",
+      "Directed cross-functional engineering and research teams through sprint planning, backlog refinement, and daily standups to mitigate technical bottlenecks early.",
+      "Authored comprehensive Software Requirements Specifications (SRS), system architecture diagrams, and development roadmaps to align technical execution with business goals.",
+      "Guided the project from initial ideation to production deployment, managing stakeholder feedback loops to achieve 100% on-time milestone delivery."
     ],
     "skills": [
       "Project Management",
       "Agile",
       "Documentation",
-      "Reseacher",
+      "Researcher",
       "SDLC"
     ]
   },
@@ -87,9 +88,9 @@
     "duration": "3 mos",
     "location": "Guadalupe, Cebu, Philippines",
     "description": [
-      "Pioneered hardware audit and maintenance workflows to stabilize IT infrastructure across administrative offices and computer laboratories.",
-      "Executed preventive hardware diagnostics, component repairs, OS reformatting, and system driver installations. Diagnosed network infrastructure failures and reconfigured Access Point (AP) devices and IP address tables to restore network connectivity across staff workstations.",
-      "Restored unserviceable workstation units back to full production readiness through deep cleaning and system overhauls, expanding operational lab capacity and streamlining physical IT asset tracking."
+      "Implemented standardized hardware audit and preventive maintenance workflows to stabilize IT infrastructure across offices and computer laboratories.",
+      "Executed hardware diagnostics, component repairs, and operating system deployments while troubleshooting network outages and IP configurations to restore workstation connectivity.",
+      "Refurbished unserviceable workstations to full production readiness, expanding operational lab capacity and improving physical IT asset tracking."
     ],
     "skills": [
       "IT Support",
@@ -111,9 +112,10 @@
     "duration": "4 mos",
     "location": "Lapu-Lapu, Cebu, Philippines",
     "description": [
-      "Pioneered cross-platform mobile and web application architectures to drive scalable software development across client projects.",
-      "Engineered responsive web interfaces and mobile applications utilizing React, React Native, and TypeScript. Configured an npm monorepo workspace to centralize shared component libraries, utility functions, and design tokens across web and mobile builds. Standardized team Git workflows including feature branching, pull request reviews, and merge conflict resolutions.",
-      "Architected and deployed the core UI components for 'IT Konek' as well as an official responsive landing page for Tutela Marine Inc. leveraged in client project proposals, resulting in standardized design systems and enhanced cross-platform developer velocity."
+      "Architected cross-platform web and mobile applications to accelerate scalable software delivery for client projects.",
+      "Built responsive interfaces and configured a unified monorepo to centralize shared UI components, design tokens, and utilities across web and mobile builds.",
+      "Standardized team version control workflows—including branching strategies and code reviews—to improve collaboration and code quality.",
+      "Delivered core UI systems for 'IT Konek' and a client-facing landing page for Tutela Marine Inc., increasing cross-platform development velocity and supporting client proposals."
     ],
     "skills": [
       "React",
@@ -137,10 +139,9 @@
     "duration": "",
     "location": "Minglanilla, Cebu, Philippines",
     "description": [
-      "Delivering lectures and hands-on laboratory instruction for foundational IT courses.",
-      "Directing core instruction across computer hardware architectures, software applications, and structured programming logic. Engaging students in practical exercises to reinforce theoretical concepts, while providing mentorship and guidance to foster a collaborative learning environment.",
-      "Deploying a practical, lab-first teaching strategy designed to bridge theoretical computing concepts with real-world software engineering practices, driving student engagement and code literacy from day one.",
-      "Guiding young IT professionals to practice ethical decision-making and responsible technology use in their future careers."
+      "Deliver lectures and hands-on laboratory instruction covering computer hardware architectures, software applications, and structured programming logic.",
+      "Implement a practical, lab-first teaching methodology that bridges computing theory with real-world engineering practices to accelerate student code literacy.",
+      "Mentor students through technical exercises and foster ethical decision-making and responsible technology practices for their future IT careers."
     ],
     "skills": [
       "Computer Basics",

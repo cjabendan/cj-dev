@@ -34,7 +34,7 @@ export default function ProfileHeader() {
             <div className="flex items-center gap-1 sm:gap-2">
               <h1 className="text-base sm:text-lg font-bold truncate">
                 <span className="min-[360px]:hidden">CJ</span>
-                <span className="hidden min-[360px]:inline min-[430px]:hidden">Sir. CJ</span>
+                <span className="hidden min-[360px]:inline min-[430px]:hidden">Sir James</span>
                 <span className="hidden min-[430px]:inline min-[560px]:hidden">Christian Abendan</span>
                 <span className="hidden min-[560px]:inline">Christian James A. Abendan</span>
               </h1>

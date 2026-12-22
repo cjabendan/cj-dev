@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
 import { SendIcon } from "lucide-react";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 interface Message {
   role: "user" | "model";
@@ -58,17 +59,11 @@ export default function ChatUI() {
       } else if (data.reply) {
         setMessages((prev) => [...prev, { role: "model", text: data.reply }]);
       } else {
-        setMessages((prev) => [
-          ...prev,
-          { role: "model", text: "Something went wrong. Please try again!" },
-        ]);
+        setMessages((prev) => [...prev, { role: "model", text: "Something went wrong. Please try again!" }]);
       }
     } catch (error) {
       console.error(error);
-      setMessages((prev) => [
-        ...prev,
-        { role: "model", text: "Failed to connect to the assistant server." },
-      ]);
+      setMessages((prev) => [...prev, { role: "model", text: "Failed to connect to the assistant server." }]);
     } finally {
       setIsLoading(false);
     }
@@ -90,22 +85,44 @@ export default function ChatUI() {
                 className="w-7 h-7 rounded-sm object-cover bg-zinc-800 shrink-0"
               />
             )}
-            <div
-              className={`flex flex-col ${msg.role === "user" ? "w-full items-end" : "max-w-[85%]"}`}
-            >
+            <div className={`flex flex-col ${msg.role === "user" ? "w-full items-end" : "max-w-[85%]"}`}>
               {msg.role === "model" && (
-                <span className="text-sm font-semibold text-black dark:text-white mb-2 pl-1">
-                  Christian
-                </span>
+                <span className="text-sm font-semibold text-black dark:text-white mb-2 pl-1">Christian</span>
               )}
               <div
                 className={`p-3 rounded-sm leading-relaxed text-[13px] ${
                   msg.role === "user"
                     ? "bg-[#111111] dark:bg-white max-w-[85%] text-white dark:text-black break-words"
-                    : "bg-white dark:bg-[#111111] border border-gray-200 dark:border-gray-800 text-black dark:text-white"
+                    : "bg-white dark:bg-[#111111] border border-gray-200 dark:border-gray-800 text-black dark:text-white break-words"
                 }`}
               >
-                {msg.text}
+                {msg.role === "model" ? (
+                  <ReactMarkdown
+                    components={{
+                      a: ({ href, children }) => {
+                        const isMailto = href?.startsWith("mailto:");
+                        return (
+                          <a
+                            href={href}
+                            target={isMailto ? undefined : "_blank"}
+                            rel={isMailto ? undefined : "noopener noreferrer"}
+                            className="underline underline-offset-2 font-medium text-blue-600 dark:text-blue-400 hover:opacity-80 transition-opacity"
+                          >
+                            {children}
+                          </a>
+                        );
+                      },
+                      p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
+                      ul: ({ children }) => <ul className="list-disc pl-4 mb-2 last:mb-0 space-y-1">{children}</ul>,
+                      ol: ({ children }) => <ol className="list-decimal pl-4 mb-2 last:mb-0 space-y-1">{children}</ol>,
+                      strong: ({ children }) => <strong className="font-semibold">{children}</strong>,
+                    }}
+                  >
+                    {msg.text}
+                  </ReactMarkdown>
+                ) : (
+                  msg.text
+                )}
               </div>
             </div>
           </div>
@@ -121,9 +138,7 @@ export default function ChatUI() {
               loading="lazy"
               className="w-7 h-7 rounded-sm object-cover shrink-0 opacity-50"
             />
-            <span className="text-xs text-zinc-500 animate-pulse">
-              Typing...
-            </span>
+            <span className="text-xs text-zinc-500 animate-pulse">Typing...</span>
           </div>
         )}
         <div ref={scrollRef} />
@@ -146,9 +161,7 @@ export default function ChatUI() {
           />
           <button
             type="submit"
-            disabled={
-              isLoading || !input.trim() || input.length > MAX_CHAR_LIMIT
-            }
+            disabled={isLoading || !input.trim() || input.length > MAX_CHAR_LIMIT}
             className="bg-[#111111] dark:bg-white text-white dark:text-black hover:bg-zinc-600 flex items-center justify-center px-4 rounded-sm disabled:opacity-20 disabled:cursor-not-allowed cursor-pointer transition-colors"
             aria-label="Send message"
           >
@@ -159,11 +172,7 @@ export default function ChatUI() {
         {/* Note for limits */}
         <div className="flex justify-between items-center text-[11px] tracking-wide text-zinc-500 px-0.5 mt-0.5 font-medium">
           <span>This chatbot is powered by Groq.</span>
-          <span
-            className={
-              input.length >= MAX_CHAR_LIMIT ? "text-red-500 font-bold" : ""
-            }
-          >
+          <span className={input.length >= MAX_CHAR_LIMIT ? "text-red-500 font-bold" : ""}>
             {input.length}/{MAX_CHAR_LIMIT}
           </span>
         </div>
