@@ -1,143 +1,141 @@
 "use client";
 
-import { CodeXml, ExternalLink } from "lucide-react";
+import { ArrowUpRight, CodeXml } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import Skeleton from "@/components/ui/Skeleton";
 import { cn } from "@/lib/utils";
+
+export type ProjectMainType = "Desktop" | "Web" | "Mobile";
 
 export interface Project {
   id: number;
   title: string;
   description: string;
   image: string;
-  type?: string;
-  code?: string;
-  url?: string;
+  type: string;
+  mainType?: ProjectMainType;
   tech: string[];
+  code?: string | null;
+  url?: string | null;
+  feature?: boolean;
 }
 
 interface ProjectCardProps {
   project: Project;
-  techIconMap: Record<string, string>;
+  index?: number;
+  techIconMap?: Record<string, string>;
   priority?: boolean;
   className?: string;
-  contentClassName?: string;
   titleClassName?: string;
   descriptionClassName?: string;
-  badgeClassName?: string;
   iconClassName?: string;
 }
 
 export default function ProjectCard({
   project,
-  techIconMap,
+  index,
   priority = false,
   className,
   titleClassName,
   descriptionClassName,
-  iconClassName,
 }: ProjectCardProps) {
   const [isMainImageLoading, setIsMainImageLoading] = useState(true);
-  const [loadedIcons, setLoadedIcons] = useState<Record<string, boolean>>({});
 
-  const hasLinks = (project.code && project.code !== "null") || (project.url && project.url !== "null");
+  const hasCode = Boolean(project.code);
+  const hasUrl = Boolean(project.url);
+  const indexLabel = typeof index === "number" ? String(index + 1).padStart(2, "0") : null;
+  const typeLabel = project.mainType ?? project.type;
 
   return (
-    <div
+    <article
       className={cn(
-        "flex flex-col w-full border border-gray-200/60 dark:border-gray-800/80 rounded-sm overflow-hidden",
+        "group flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:border-[var(--foreground)] hover:shadow-[0_4px_20px_rgba(0,0,0,0.04)] dark:hover:shadow-[0_4px_20px_rgba(0,0,0,0.3)]",
         className,
       )}
     >
-      {/* Main Image Block & Skeleton Overlay */}
-      <div className="relative w-full h-[180px] bg-gray-50 dark:bg-gray-900">
-        {isMainImageLoading && <Skeleton className="absolute inset-0 w-full h-full rounded-none z-10" />}
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
-          sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 33vw"
-          onLoad={() => setIsMainImageLoading(false)}
-          className={`rounded-t-xs object-contain bg-white transition-opacity duration-300 ${
-            isMainImageLoading ? "opacity-0" : "opacity-100"
-          }`}
-        />
-      </div>
+      <div>
+        {/* Image Preview */}
+        <div className="relative h-44 w-full overflow-hidden border-b border-[var(--border)] bg-white">
+          {isMainImageLoading && <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />}
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            sizes="(max-width: 768px) 100vw, 400px"
+            onLoad={() => setIsMainImageLoading(false)}
+            className={cn(
+              "object-contain p-2 transition-all duration-200 group-hover:scale-[1.02]",
+              isMainImageLoading ? "opacity-0" : "opacity-100",
+            )}
+          />
+        </div>
 
-      {/* Main Content */}
-      <div className="border-t border-gray-100 dark:border-gray-900 flex-1 flex flex-col justify-between">
-        <div className="flex flex-col p-4 space-y-4 gap-2 sm:gap-4">
-          <div className="space-y-2">
-            <h3 className={cn("text-foreground font-bold", titleClassName)}>{project.title}</h3>
-            <p className={cn("text-muted-foreground line-clamp-2 text-sm", descriptionClassName)}>
+        {/* Content */}
+        <div className="flex flex-col gap-3 p-5">
+          <div className="flex items-center justify-between gap-2">
+            {indexLabel && (
+              <span className="font-mono text-xs tracking-wider text-[var(--muted-subtle)]">{indexLabel}</span>
+            )}
+            {typeLabel && (
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted-subtle)]">
+                {typeLabel}
+              </span>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className={cn("text-base font-semibold tracking-tight text-[var(--foreground)]", titleClassName)}>
+              {project.title}
+            </h3>
+            <p className={cn("text-sm leading-relaxed text-[var(--muted)] line-clamp-2", descriptionClassName)}>
               {project.description}
             </p>
           </div>
-          {/* Tech Badges */}
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((t) => {
-              const icon = techIconMap[t];
-              const isIconLoading = icon && !loadedIcons[t];
 
-              return (
-                <span
-                  key={t}
-                  className="relative flex items-center justify-center p-2 border border-gray-200/60 dark:border-gray-800/80 rounded-sm hover:bg-bg-card transition-all"
-                >
-                  {isIconLoading && <Skeleton className="absolute inset-1 rounded-sm" />}
-
-                  {icon && (
-                    <Image
-                      src={icon}
-                      alt={t}
-                      width={16}
-                      height={16}
-                      loading="lazy"
-                      onLoad={() => setLoadedIcons((prev) => ({ ...prev, [t]: true }))}
-                      className={cn(
-                        "opacity-80 hover:opacity-100 object-contain transition-opacity duration-200",
-                        t === "Expo" && "dark:invert",
-                        isIconLoading ? "opacity-0" : "opacity-100",
-                        iconClassName,
-                      )}
-                    />
-                  )}
-                </span>
-              );
-            })}
+          {/* Monochrome Pill Tags */}
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tech.map((techName) => (
+              <span
+                key={techName}
+                className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)] transition-colors duration-150 group-hover:border-[var(--border-strong)]"
+              >
+                {techName}
+              </span>
+            ))}
           </div>
         </div>
-        {/* Footer Links */}
-        {hasLinks && (
-          <div className="border-t border-gray-200/60 dark:border-gray-800/80 px-4 py-3 flex gap-2">
-            {project.code && project.code !== "null" && (
-              <a
-                href={project.code}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 sm:gap-1.5 border border-gray-200/60 dark:border-gray-800/80 rounded-sm px-2.5 py-1 text-sm"
-              >
-                <CodeXml className="w-3.5 h-3.5" />
-                Code
-              </a>
-            )}
-            {project.url && project.url !== "null" && (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1 sm:gap-1.5 border border-gray-200/60 dark:border-gray-800/80 rounded-sm px-2.5 py-1 text-sm"
-              >
-                <ExternalLink className="w-3 h-3" />
-                Live
-              </a>
-            )}
-          </div>
-        )}
       </div>
-    </div>
+
+      {/* Footer Links */}
+      {(hasCode || hasUrl) && (
+        <div className="flex items-center gap-2 border-t border-[var(--border)] px-5 py-3">
+          {hasCode && project.code && (
+            <a
+              href={project.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 font-mono text-xs text-[var(--foreground)] transition-all duration-150 hover:border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+            >
+              <CodeXml className="h-3.5 w-3.5" />
+              <span>Code</span>
+            </a>
+          )}
+          {hasUrl && project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-3 py-1 font-mono text-xs text-[var(--background)] transition-opacity duration-150 hover:opacity-85"
+            >
+              <span>Live</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+      )}
+    </article>
   );
 }

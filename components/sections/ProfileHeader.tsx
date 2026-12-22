@@ -1,14 +1,13 @@
 "use client";
 
-import { Calendar, Check, ChevronRight, type LucideIcon, Mail, MapPin, VerifiedIcon } from "lucide-react";
+import { ArrowUpRight, Calendar, Check, Mail, MapPin, VerifiedIcon } from "lucide-react";
 import Image from "next/image";
 import contactData from "@/data/contact.json";
 import Button from "../ui/Button";
-import ThemeToggle from "../ui/ThemeToggle";
 
-const ICON_MAP: Record<string, LucideIcon> = {
-  Mail: Mail,
-  Calendar: Calendar,
+const ICON_MAP: Record<string, typeof Mail> = {
+  Mail,
+  Calendar,
 };
 
 export default function ProfileHeader() {
@@ -19,87 +18,79 @@ export default function ProfileHeader() {
   };
 
   return (
-    <section className="mb-8 animate-fade-in">
-      <div className="flex items-center gap-4 sm:gap-6">
-        <Image
-          src="/images/gallery/Pfp.png"
-          alt="Christian James Abendan"
-          width={160}
-          height={160}
-          priority
-          className="rounded-sm object-cover bg-gray-200 dark:bg-gray-800"
-        />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1 sm:gap-2">
-              <h1 className="text-base sm:text-lg font-bold truncate">
-                <span className="min-[360px]:hidden">CJ</span>
-                <span className="hidden min-[360px]:inline min-[430px]:hidden">Sir James</span>
-                <span className="hidden min-[430px]:inline min-[560px]:hidden">Christian Abendan</span>
-                <span className="hidden min-[560px]:inline">Christian James A. Abendan</span>
+    <section className="relative overflow-hidden border-b border-[var(--border)] pb-12 pt-10 sm:pb-16 sm:pt-14">
+      <div className="relative z-10 flex flex-col gap-7">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+          <div className="relative h-20 w-20 sm:h-34 sm:w-34 shrink-0 overflow-hidden rounded-2xl">
+            <Image
+              src="/images/gallery/Pfp.png"
+              alt="Christian James Abendan"
+              fill
+              priority
+              sizes="(max-width: 940px) 120px, 96px"
+              className="object-cover"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5 min-w-0">
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[var(--foreground)]">
+                Christian James A. Abendan
               </h1>
-              <div className="relative">
-                <VerifiedIcon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500 fill-blue-500" strokeWidth={0} />
-                <Check className="absolute top-1 left-1 w-2 h-2 sm:w-3 sm:h-3 text-white" strokeWidth={3} />
-              </div>
-            </div>
-            <ThemeToggle />
-          </div>
-
-          <div className="flex flex-col">
-            <p className="text-[9px] sm:text-sm text-zinc-800 dark:text-zinc-400 mt-0.5 flex items-center gap-1">
-              <MapPin className="w-2 h-2 sm:w-3 sm:h-3 mr-0 sm:mr-1 shrink-0" />
-              <span className="block max-[490px]:hidden">Minglanilla, </span>
-              Cebu, Philippines
-            </p>
-            <div className="flex truncate py-1.5 sm:py-2">
-              <p className="text-[11px] sm:text-base font-medium">
-                <span>
-                  IT <span className="hidden min-[430px]:inline">College </span>Instructor
-                </span>
-                <span className="text-gray-400 mx-1">\</span>
-                <span>Web & Mobile Developer</span>
-              </p>
-            </div>
-            <div className="flex flex-col items-start sm:flex-row gap-1 sm:gap-2 mt-1 md:mt-2">
-              <div className="flex gap-1.5 sm:gap-2">
-                {sortedContacts.map((contact) => {
-                  const Icon = ICON_MAP[contact.icon];
-
-                  return (
-                    <a
-                      key={contact.id}
-                      href={contact.link}
-                      target={contact.link.startsWith("http") ? "_blank" : "_self"}
-                      rel="noopener noreferrer"
-                    >
-                      <Button
-                        variant={(contact.variant as "primary" | "secondary") || "secondary"}
-                        icon={Icon ? <Icon className="w-2.5 h-2.5 sm:w-4 sm:h-4" /> : null}
-                      >
-                        {contact.btnMarkup ? (
-                          contact.btnMarkup.map((item) => (
-                            <span key={item.text} className={item.className}>
-                              {item.text}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="hidden min-[350px]:inline">{contact.platform}</span>
-                        )}
-                      </Button>
-                    </a>
-                  );
-                })}
-              </div>
-              <Button
-                variant="default"
-                icon={<ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />}
-                onClick={handleViewResume}
+              <span
+                className="relative inline-flex shrink-0 items-center justify-center"
+                title="Verified"
               >
-                View Resume
-              </Button>
+                <VerifiedIcon className="h-4 w-4 sm:h-6 sm:w-6 fill-blue-500 text-blue-500" strokeWidth={0} />
+                <Check className="absolute h-2.5 w-2.5 text-white" strokeWidth={3} />
+              </span>
             </div>
+
+            <p className="text-sm sm:text-base font-medium text-[var(--muted)]">
+              IT College Instructor <span className="mx-1.5 text-[var(--border-strong)]">/</span> Web &amp; Mobile Developer
+            </p>
+
+            <p className="font-mono text-xs text-[var(--muted-subtle)] flex items-center gap-1.5 mt-0.5">
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              <span>Minglanilla, Cebu, Philippines</span>
+            </p>
           </div>
+        </div>
+
+        <p className="max-w-2xl font-serif text-base sm:text-[17px] leading-[1.7] text-[var(--muted)]">
+          Full-stack freelance software engineer focused on building clean, resilient web and mobile applications. Passionate
+          about turning complex technical logic into thoughtful, human-centered digital experiences.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          {sortedContacts.map((contact) => {
+            const Icon = ICON_MAP[contact.icon];
+            const label = contact.platform === "Zcal" ? "Schedule a Call" : "Send Email";
+
+            return (
+              <a
+                key={contact.id}
+                href={contact.link}
+                target={contact.link.startsWith("http") ? "_blank" : "_self"}
+                rel="noopener noreferrer"
+              >
+                <Button
+                  variant={(contact.variant as "primary" | "secondary") || "secondary"}
+                  icon={Icon ? <Icon className="h-3.5 w-3.5" /> : null}
+                >
+                  {label}
+                </Button>
+              </a>
+            );
+          })}
+
+          <Button
+            variant="default"
+            icon={<ArrowUpRight className="h-3.5 w-3.5" />}
+            onClick={handleViewResume}
+          >
+            View Resume
+          </Button>
         </div>
       </div>
     </section>

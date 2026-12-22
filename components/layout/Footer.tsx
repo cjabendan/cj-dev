@@ -6,17 +6,10 @@ const lastUpdated = new Intl.DateTimeFormat("en-US", {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 dark:border-gray-800 w-full">
-      <div
-        className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-1 pt-6
-      text-[11px] sm:text-sm  "
-      >
-        <div>
-          <p className="text-foreground/70">© 2026 Christian Abendan. All Rights Reserved.</p>
-        </div>
-        <div>
-          <p className="text-foreground/70">Updated: {lastUpdated}</p>
-        </div>
+    <footer className="w-full border-t border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-2 px-5 sm:px-8 lg:px-12 py-8 font-mono text-xs text-[var(--muted-subtle)]">
+        <p>© 2026 Christian Abendan. All Rights Reserved.</p>
+        <p>Updated: {lastUpdated}</p>
       </div>
     </footer>
   );

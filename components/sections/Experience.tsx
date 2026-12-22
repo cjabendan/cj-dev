@@ -1,48 +1,66 @@
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import experiences from "@/data/experiences.json";
 
+interface ExperienceEntry {
+  id: number;
+  role: string;
+  company: string;
+  location?: string;
+  type?: string;
+  start: string;
+  end: string;
+  description?: string[];
+}
+
+function extractYear(value: string): string {
+  const match = value.match(/\b(19|20)\d{2}\b/);
+  return match ? match[0] : value;
+}
+
 export default function Experience() {
-  const sortedExperiences = [...experiences].sort((a, b) => b.id - a.id).slice(0, 4);
+  const sortedExperiences = ([...experiences] as unknown as ExperienceEntry[]).sort((a, b) => b.id - a.id).slice(0, 4);
 
   return (
-    <div className="p-4 col-span-1 md:col-span-4 space-y-4 group animate-fade-in animation-delay-200" id="experience">
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg sm:text-xl font-bold">Experience</h2>
+    <section className="py-12 sm:py-14" id="experience">
+      {/* Header */}
+       <div className="mb-7 flex items-baseline justify-between gap-4">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-xs text-[var(--muted-subtle)]">03</span>
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+            Experience
+          </h2>
+        </div>
+
         <Link
           href="/experiences"
-          className="flex items-center gap-1 text-xs text-foreground/70 hover:text-foreground transition-colors"
+          className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)]"
         >
-          View All
-          <ChevronRight className="w-4 h-4" />
+          <span>View History</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
-      <div className="flex flex-col relative gap-6 mt-5.5">
-        <div className="absolute left-[6px] top-3 bottom-0 w-[1px] bg-gray-300/60 dark:bg-gray-800 z-0"></div>
+      {/* Hairline Rows */}
+      <div className="border-t border-[var(--border)]">
+        {sortedExperiences.map((exp) => {
+          const yearLabel = extractYear(exp.end || exp.start);
+          const orgLabel = exp.location ? `${exp.company}` : exp.company;
 
-        {sortedExperiences.map((exp, index) => (
-          <div key={exp.id} className="relative pl-7 z-10">
+          return (
             <div
-              className={`absolute left-0 top-1.5 w-3 h-3 border-1 border-accent transition-colors ${
-                index === 0 ? "bg-[var(--foreground)]" : "bg-[var(--background)] border-gray-300 dark:border-gray-800"
-              }`}
-            ></div>
-            <div className="flex flex-col gap-1 sm:gap-1.5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-accent">{exp.role}</h3>
-                <span className="text-[8px] font-semibold py-0.5 px-2 border border-border-primary bg-bg-card rounded uppercase">
-                  {exp.type}
-                </span>
-              </div>
-              <div className="flex justify-between items-center text-xs text-muted-foreground">
-                <p className="text-gray-900 dark:text-gray-300">{exp.company}</p>
-                <p>{exp.year}</p>
-              </div>
+              key={exp.id}
+              className="grid grid-cols-1 sm:grid-cols-[5.5rem_1fr_auto] items-baseline gap-1.5 sm:gap-6 border-b border-[var(--border)] py-4 px-1 transition-colors duration-150 hover:bg-[var(--surface-hover)]"
+            >
+              <span className="font-mono text-xs tabular-nums text-[var(--muted-subtle)]">{yearLabel}</span>
+
+              <h3 className="text-sm sm:text-base font-semibold tracking-tight text-[var(--foreground)]">{exp.role}</h3>
+
+              <span className="text-xs sm:text-sm text-[var(--muted)] sm:text-right">{orgLabel}</span>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 }

@@ -4,21 +4,82 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f5f5f5;
+  --foreground: #0a0a0a;
+  --muted: #525252;
+  --muted-subtle: #737373;
+  --border: #bdbdbd86;
+  --border-strong: #d4d4d4;
+  --accent: #0a0a0a;
+  --accent-foreground: #ffffff;
+  --dot-color: rgba(10, 10, 10, 0.045);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-source-serif-4), Georgia, Cambria, serif;
 }
 
-
 .dark {
-  --background: #111111;
-  --foreground: #ededed;
+  --background: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-elevated: #141414;
+  --surface-hover: #1c1c1c;
+  --foreground: #fafafa;
+  --muted: #c4c4c4;
+  --muted-subtle: #737373;
+  --border: #262626;
+  --border-strong: #404040;
+  --accent: #fafafa;
+  --accent-foreground: #0a0a0a;
+  --dot-color: rgba(250, 250, 250, 0.045);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-source-serif-4);
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-wiggle: wiggle 0.9s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overscroll-behavior-y: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes shake {
@@ -30,9 +91,4 @@ body {
 @keyframes wiggle {
   0%, 100% { transform: rotate(-8deg); }
   50% { transform: rotate(8deg); }
-}
-
-@theme {
-  --animate-shake: shake 0.4s ease-in-out;
-  --animate-wiggle: wiggle 0.9s ease-in-out infinite;
 }

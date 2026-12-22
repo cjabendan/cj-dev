@@ -4,6 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
 
 export default function PagesLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -26,20 +27,25 @@ export default function PagesLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <main className="min-h-screen flex flex-col max-w-4xl mx-auto px-6 py-6 sm:pt-10 animate-fade-in">
-      <div className="flex items-center gap-2 mb-8 text-sm text-muted-foreground">
-        <Link
-          href={getFallbackHref(pathname)}
-          className="group inline-flex items-center hover:text-foreground transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4 mr-2" />
-          Back to Portfolio
-        </Link>
-        <span className="text-muted-foreground/40">/</span>
-        <span className="text-foreground font-bold">{getPageTitle(pathname)}</span>
+    <div className="min-h-screen lg:flex lg:justify-center">
+      <Navbar />
+      <div className="flex-1 min-w-0 flex flex-col max-w-[840px]">
+        <main className="flex-1 px-5 sm:px-8 lg:px-12 py-10">
+          <div className="mb-8 flex items-center gap-2 font-mono text-xs text-[var(--muted)]">
+            <Link
+              href={getFallbackHref(pathname)}
+              className="inline-flex items-center gap-1 transition-colors duration-150 hover:text-[var(--foreground)]"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              <span>Back to Portfolio</span>
+            </Link>
+            <span className="text-[var(--border-strong)]">/</span>
+            <span className="font-medium text-[var(--foreground)]">{getPageTitle(pathname)}</span>
+          </div>
+          {children}
+        </main>
+        <Footer />
       </div>
-      {children}
-      <Footer />
-    </main>
+    </div>
   );
 }

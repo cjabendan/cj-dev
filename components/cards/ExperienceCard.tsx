@@ -19,47 +19,48 @@ interface ExperienceCardProps {
 
 export default function ExperienceCard({ exp, hasMultipleRoles }: ExperienceCardProps) {
   return (
-    <div className="relative flex flex-col gap-4">
+    <div className="relative flex flex-col gap-3">
       {hasMultipleRoles && (
-        <div className="absolute -left-[30.3px] top-1.5 w-3 h-3 bg-[var(--background)] border-1 border-gray-400 dark:border-gray-700 transition-colors rounded-full " />
+        <div className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--background)]" />
       )}
 
-      {/* Role & Duration */}
-      <div className="flex flex-col gap-[2px]">
-        <h3 className="text-sm sm:text-base font-semibold">{exp.role}</h3>
-        <div className="block sm:hidden text-xs text-gray-400 tracking-wider uppercase">{exp.type}</div>
-        <div className="flex gap-1 sm:gap-1.5 text-xs text-gray-400 tracking-wider">
-          <div className="hidden sm:block text-xs tracking-wider uppercase">{exp.type}</div>
-          <div className="hidden sm:block text-zinc-300">|</div>
-          <div className="uppercase">{exp.start}</div>
-          <div className="text-zinc-300">-</div>
-          <div className="uppercase">{exp.end}</div>
-          {exp.duration && <div className="lowercase">{`· ${exp.duration}`}</div>}
+      <div className="flex flex-col gap-1">
+        <h3 className="text-sm sm:text-base font-semibold tracking-tight text-[var(--foreground)]">
+          {exp.role}
+        </h3>
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--muted-subtle)] uppercase tracking-wider">
+          <span>{exp.type}</span>
+          <span className="text-[var(--border-strong)]">·</span>
+          <span>
+            {exp.start} — {exp.end}
+          </span>
+          {exp.duration && <span className="lowercase">({exp.duration})</span>}
         </div>
       </div>
 
-      {/* Description & Skill Badges */}
-      <div className="flex flex-col">
-        {exp.description && exp.description.length > 0 && (
-          <ul className="flex flex-col gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-200 leading-relaxed">
-            {exp.description.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
-        {exp.skills && exp.skills.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-4">
-            {exp.skills.map((skill) => (
-              <span
-                key={skill}
-                className="text-[11px] sm:text-xs px-3 py-1 rounded-sm text-gray-600 dark:text-gray-200 border border-gray-300 dark:border-gray-700"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+      {exp.description && exp.description.length > 0 && (
+        <ul className="space-y-2 text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
+          {exp.description.map((item) => (
+            <li key={item} className="flex gap-2">
+              <span className="font-mono text-[var(--muted-subtle)] select-none">—</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {exp.skills && exp.skills.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {exp.skills.map((skill) => (
+            <span
+              key={skill}
+              className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -5,22 +5,27 @@
     "description": "A software application for purok data management system.",
     "image": "/images/projects/purok-sync-v1.png",
     "type": "Desktop Application",
+    "mainType": "Desktop",
+    "icon": "Database",
     "tech": ["Java", "MySQL"],
     "code": "https://github.com/cjabendan/PurokLink-BDMS",
-    "url": "null",
-    "feature": "false"
+    "url": null,
+    "feature": false,
+    "main": false
   },
-
   {
     "id": 2,
     "title": "ITKonek App",
     "description": "An application to browse and book IT services online.",
     "image": "/images/projects/itkonek-mob.png",
     "type": "Web Application",
+    "mainType": "Web",
+    "icon": "Globe",
     "tech": ["Expo", "JavaScript", "ViteJs", "Firebase"],
     "code": "https://github.com/DavidSailas/ITKonek",
-    "url": "null",
-    "feature": "true"
+    "url": null,
+    "feature": true,
+    "main": false
   },
   {
     "id": 3,
@@ -28,10 +33,13 @@
     "description": "A comprehensive system for managing student guidance records.",
     "image": "/images/projects/thesis-v1.png",
     "type": "Web Application",
+    "mainType": "Web",
+    "icon": "ShieldCheck",
     "tech": ["Laravel", "PHP", "Node.js", "MySQL"],
     "code": "https://github.com/cjabendan/School-Guidance-Record-Management-System-SGRMS-",
-    "url": "null",
-    "feature": "true"
+    "url": null,
+    "feature": true,
+    "main": false
   },
   {
     "id": 4,
@@ -39,20 +47,26 @@
     "description": "A mobile application to share stories and connect with others.",
     "image": "/images/projects/truelife-mob.png",
     "type": "Mobile Application",
+    "mainType": "Mobile",
+    "icon": "Smartphone",
     "tech": ["Expo", "TypeScript", "Clerk", "Convex"],
     "code": "https://github.com/cjabendan/TrueLife",
-    "url": "null",
-    "feature": "true"
+    "url": null,
+    "feature": true,
+    "main": false
   },
-   {
+  {
     "id": 5,
-    "title": "CodeGavel",
+    "title": "CodeGavel - Local Assessment Environment",
     "description": "A local environment for C programming assessment.",
     "image": "/images/projects/codegavel.png",
     "type": "Web Application",
+    "mainType": "Web",
+    "icon": "Terminal",
     "tech": ["React", "TypeScript", "Tailwind"],
     "code": "https://github.com/cjabendan/CodeGavel",
-    "url": "null",
-    "feature": "true"
+    "url": null,
+    "feature": true,
+    "main": true
   }
 ]

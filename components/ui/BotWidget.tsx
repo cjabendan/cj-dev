@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import { MessageSquareMoreIcon, XIcon } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 import ChatUI from "./ChatUI";
 
 export default function BotWidget() {
@@ -11,52 +11,47 @@ export default function BotWidget() {
   return (
     <>
       <button
-        className="fixed z-[100] bottom-4 right-4 bg-[#111111] dark:bg-white text-white dark:text-black px-4 sm:px-6 py-3 rounded-sm 
-        shadow-[0_2px_6px_rgba(0,0,0,0.1)] hover:opacity-90 transition-all flex items-center gap-2 group cursor-pointer"
+        type="button"
+        className="fixed z-[100] bottom-4 right-4 flex items-center gap-2 rounded-full border border-[var(--foreground)] bg-[var(--foreground)] px-4 sm:px-5 py-2.5 text-[var(--background)] shadow-sm transition-all duration-150 hover:opacity-90 cursor-pointer"
         onClick={() => setIsOpen((prev) => !prev)}
       >
-        <MessageSquareMoreIcon
-          size={16}
-          className="font-medium animate-wiggle"
-        />
-        <span className="text-sm sm:text-base font-medium">
-          Chat with Christian
-        </span>
+        <MessageSquareMoreIcon size={16} className="animate-wiggle" />
+        <span className="text-xs sm:text-sm font-medium">Chat with Christian</span>
       </button>
+
       {/* Chat UI Container */}
       <div
-        className={`fixed z-[100] bg-white dark:bg-[#111111] bottom-20 right-4 w-[calc(100vw-32px)] sm:w-96 h-[620px] max-h-[70vh] border border-gray-200 dark:border-gray-800 rounded-sm shadow-[0_8px_30px_rgba(0,0,0,0.12)] flex flex-col overflow-hidden transition-all duration-200 ${
+        className={`fixed z-[100] bottom-18 right-4 flex h-[620px] max-h-[70vh] w-[calc(100vw-32px)] sm:w-96 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-lg transition-all duration-200 ${
           isOpen
-            ? "opacity-100 scale-100 pointer-events-auto block"
+            ? "opacity-100 scale-100 pointer-events-auto flex"
             : "opacity-0 scale-95 pointer-events-none hidden"
         }`}
       >
-        <div className="flex justify-between gap-3 p-4 items-center bg-white dark:bg-[#111111] border-b border-gray-200 dark:border-gray-800 text-zinc-800 dark:text-zinc-200">
+        <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--foreground)]">
           <div className="flex items-center gap-2.5">
             <Image
               src="/images/gallery/cb.jpg"
               alt="Christian James Abendan"
-              width={42}
-              height={42}
+              width={40}
+              height={40}
               priority
-              className="h-9 w-9 rounded-sm object-cover bg-gray-200 dark:bg-gray-800"
+              className="h-9 w-9 rounded-full border border-[var(--border)] object-cover"
             />
             <div className="flex flex-col">
-              <h3 className="font-bold tracking-wide">Chat with Christian</h3>
+              <h3 className="text-sm font-semibold tracking-tight">Chat with Christian</h3>
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 bg-green-600 rounded-full animate-pulse" />
-                <span className="text-xs tracking-wider text-green-500">
-                  Active Now
-                </span>
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-mono text-[11px] text-emerald-500">Active Now</span>
               </div>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => setIsOpen(false)}
-            className="text-zinc-400 p-1 transition-colors cursor-pointer"
+            className="rounded-full p-1.5 text-[var(--muted)] transition-colors duration-150 hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)] cursor-pointer"
             aria-label="Close chat"
           >
-            <XIcon size={18} />
+            <XIcon size={16} />
           </button>
         </div>
         <div className="flex-1 overflow-hidden">

@@ -1,57 +1,34 @@
 import AccessCard from "../cards/AccessCard";
 import Banner from "../ui/Banner";
-import Certifications from "./Certifications";
-import Experience from "./Experience";
-import TechStack from "./TechStack";
 
 export default function About() {
-  const aboutText = (
-    <div className="p-4 group animate-fade-in">
-      <h2 className="text-lg sm:text-xl font-bold">About</h2>
-      <p className="text-sm text-foreground/70 leading-relaxed mt-2">
-        I am an aspiring full-stack software engineer focused on building robust web and mobile applications. My current
-        expertise centers on modern frameworks and tools, and I am actively expanding my capabilities into deep backend
-        architectures.
-        <br />
-        <br />I am driven by a passion for solving complex technical challenges and turning intricate logic into smooth
-        user experiences and continuously learning best practices to build clean, efficient codebases.
-      </p>
-    </div>
-  );
-
   return (
-    <section>
-      {/* DESKTOP LAYOUT*/}
-      <div className="hidden md:grid grid-cols-6">
-        <div className="col-span-4 flex flex-col gap-2">
-          {aboutText}
-          <TechStack />
-          <Certifications />
-        </div>
-        <div className="col-span-2 flex flex-col gap-2 animate-fade-in animation-delay-200">
-          <AccessCard />
-          <Banner />
-          <Experience />
-        </div>
+    <section className="py-12 sm:py-14" id="about">
+      <div className="mb-7 flex items-baseline gap-3">
+        <span className="font-mono text-xs text-[var(--muted-subtle)]">01</span>
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          About
+        </h2>
       </div>
 
-      {/* MOBILE LAYOUT */}
-      <div className="flex md:hidden flex-col gap-2">
-        {aboutText}
-        <div className="mt-2 animate-fade-in animation-delay-200">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div className="md:col-span-7 flex flex-col gap-5">
+          <p className="text-sm sm:text-base leading-[1.7] text-[var(--muted)]">
+            I am an aspiring full-stack software engineer focused on building robust web and mobile applications. My
+            current expertise centers on modern frameworks and tools, and I am actively expanding my capabilities into
+            deep backend architectures.
+          </p>
+          <p className="text-sm sm:text-base leading-[1.7] text-[var(--muted)]">
+            I am driven by a passion for solving complex technical challenges and turning intricate logic into smooth
+            user experiences, continuously learning best practices to build clean, efficient codebases.
+          </p>
+          <div className="pt-2">
+            <Banner />
+          </div>
+        </div>
+
+        <div className="md:col-span-5 flex justify-center md:justify-end">
           <AccessCard />
-        </div>
-        <div className="mt-2 animate-fade-in animation-delay-200">
-          <Banner />
-        </div>
-        <div className="animate-fade-in animation-delay-200">
-          <Experience />
-        </div>
-        <div>
-          <TechStack />
-        </div>
-        <div>
-          <Certifications />
         </div>
       </div>
     </section>

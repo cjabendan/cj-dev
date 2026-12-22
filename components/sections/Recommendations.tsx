@@ -8,122 +8,128 @@ import { api } from "../../convex/_generated/api";
 import Button from "../ui/Button";
 import Skeleton from "../ui/Skeleton";
 
-export default function Recommendations() {
-  const recentReviews = useQuery(api.reviews.getRecentReviews);
-  const [maxItems, setMaxItems] = useState(10);
+const LINKEDIN_RECOMMENDATIONS_URL =
+  "https://www.linkedin.com/in/christian-james-abendan-2218a640a/details/recommendations/";
 
-  // Track window resizing
+const BREAKPOINTS = [
+  { maxWidth: 640, limit: 3 },
+  { maxWidth: 768, limit: 5 },
+] as const;
+
+const SKELETON_KEYS = ["s-0", "s-1", "s-2", "s-3", "s-4"] as const;
+
+function useResponsiveLimit(defaultLimit = 10) {
+  const [limit, setLimit] = useState(defaultLimit);
+
   useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width < 640) {
-        setMaxItems(3);
-      } else if (width < 768) {
-        setMaxItems(5);
-      } else {
-        setMaxItems(10);
-      }
+    const update = () => {
+      const match = BREAKPOINTS.find((bp) => window.innerWidth < bp.maxWidth);
+      setLimit(match ? match.limit : defaultLimit);
     };
 
-    handleResize();
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [defaultLimit]);
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  return limit;
+}
 
-  const processedReviews = recentReviews ? recentReviews.slice(0, maxItems) : [];
+export default function Recommendations() {
+  const recentReviews = useQuery(api.reviews.getRecentReviews);
+  const maxItems = useResponsiveLimit(10);
 
-  const {
-    activeIndex,
-    selectedItem,
-    visibleChunk: visibleAvatars,
-    isFading,
-    goToIndex,
-  } = useCarousel({ items: processedReviews });
+  const reviews = recentReviews?.slice(0, maxItems) ?? [];
+  const { activeIndex, selectedItem, visibleChunk, isFading, goToIndex } = useCarousel({
+    items: reviews,
+  });
 
   const isLoading = !recentReviews || !selectedItem;
+  const skeletonCount = Math.min(maxItems > 5 ? 3 : maxItems, SKELETON_KEYS.length);
 
   return (
-    <section className="flex flex-col gap-6 p-4">
-      <div className="flex items-center justify-between pb-7 border-b border-gray-200/60 dark:border-gray-800">
-        <h2 className="text-lg sm:text-xl font-bold">Recommendations</h2>
-        <a
-          href="https://www.linkedin.com/in/christian-james-abendan-2218a640a/details/recommendations/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block"
-        >
-          <Button variant="primary" className="max-[490px]:h-7 px-4">
-            <span className="hidden sm:block">Leave A Recommendation</span>
-            <span className="block sm:hidden">Recommend</span>
+    <section className="py-12 sm:py-14" id="recommendations">
+      <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-8">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-xs text-[var(--muted-subtle)]">06</span>
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">Recommendations</h2>
+        </div>
+
+        <a href={LINKEDIN_RECOMMENDATIONS_URL} target="_blank" rel="noopener noreferrer">
+          <Button variant="secondary" className="h-8 px-3.5 text-xs">
+            <span className="hidden sm:inline">Leave a Recommendation</span>
+            <span className="inline sm:hidden">Recommend</span>
           </Button>
         </a>
       </div>
-      {/*Skeleton Loading*/}
+
       {isLoading ? (
-        <div className="flex flex-col items-start gap-6 max-w-4xl w-full">
-          <div className="space-y-2 w-full pt-4 pb-3">
-            <Skeleton className="h-7 w-full" />
-            <Skeleton className="h-7 w-[90%]" />
-            <Skeleton className="h-7 w-[40%]" />
+        <div className="flex min-h-[210px] flex-col justify-between gap-6 py-1">
+          <div className="space-y-2.5 border-l border-[var(--border)] pl-5 sm:pl-7">
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-[88%]" />
+            <Skeleton className="h-6 w-[48%]" />
           </div>
 
-          <div className="flex items-center gap-5 w-full">
+          <div className="flex items-center gap-4 pl-5 sm:pl-7">
             <div className="flex -space-x-2">
-              {Array.from({ length: maxItems > 5 ? 3 : maxItems }).map((_, n) => (
-                <Skeleton key={n} variant="circle" className="w-9 h-9" />
+              {SKELETON_KEYS.slice(0, skeletonCount).map((key) => (
+                <Skeleton key={key} variant="circle" className="h-9 w-9" />
               ))}
             </div>
-            <div className="flex flex-col border-l border-gray-200/60 dark:border-gray-800/60 pl-4 space-y-2">
-              <Skeleton className="h-5 w-24" />
-              <Skeleton className="h-4 w-16" />
+            <div className="space-y-1.5">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-3 w-20" />
             </div>
           </div>
         </div>
       ) : (
-        // LIVE CAROUSEL CONTENT
-        <div className="flex flex-col items-start gap-6 max-w-4xl w-full">
-          <div
-            className={`pt-4 pb-3 transition-all duration-200 ease-out will-change-transform ${
+        <div className="flex min-h-[210px] flex-col justify-between gap-7 py-1">
+          <blockquote
+            className={`border-l border-[var(--border-strong)] pl-5 sm:pl-7 transition-all duration-200 ease-out will-change-transform ${
               isFading ? "opacity-0 -translate-y-1 scale-[0.99]" : "opacity-100 translate-y-0 scale-100"
             }`}
           >
-            <p className="text-lg sm:text-xl leading-relaxed line-clamp-4 sm:line-clamp-none">
-              &quot;{selectedItem.content}&quot;
+            <p className="font-serif italic text-lg sm:text-xl leading-[1.7] text-[var(--foreground)]">
+              &ldquo;{selectedItem.content}&rdquo;
             </p>
-          </div>
+          </blockquote>
 
-          <div className="flex items-center gap-5 w-full">
+          <div className="flex flex-wrap items-center gap-4 pl-5 sm:pl-7">
             <div className="flex -space-x-2">
-              {visibleAvatars.map((r, index) => {
-                const absoluteIndex = processedReviews.findIndex((item) => item.id === r.id);
-                const isActive = activeIndex === absoluteIndex;
+              {visibleChunk.map((review, index) => {
+                const reviewIndex = reviews.findIndex((item) => item.id === review.id);
+                const isActive = activeIndex === reviewIndex;
 
                 return (
                   <button
+                    key={review.id}
                     type="button"
-                    key={r.id}
-                    onClick={() => goToIndex(absoluteIndex)}
-                    className={`relative rounded-full border border-gray-200 dark:border-gray-700 transition-all duration-300 transform ease-out cursor-pointer will-change-transform ${
-                      isActive ? "grayscale-0 z-10 scale-110" : "grayscale opacity-50 hover:opacity-90 hover:scale-105"
+                    onClick={() => goToIndex(reviewIndex)}
+                    aria-label={`View recommendation from ${review.name}`}
+                    aria-pressed={isActive}
+                    className={`relative cursor-pointer rounded-full border transition-all duration-200 ${
+                      isActive
+                        ? "z-10 scale-110 border-[var(--foreground)] grayscale-0"
+                        : "border-[var(--border)] grayscale opacity-55 hover:scale-105 hover:opacity-95"
                     }`}
                   >
                     <Image
-                      src={r.avatar}
-                      alt={r.name}
-                      width={38}
-                      height={38}
+                      src={review.avatar}
+                      alt={review.name}
+                      width={36}
+                      height={36}
                       priority={index < 2}
-                      className="rounded-full object-cover w-9 h-9"
+                      className="h-9 w-9 rounded-full object-cover"
                     />
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col border-l border-gray-200 dark:border-gray-700 pl-4 transition-all duration-200 ease-out will-change-transform">
-              <p className="text-sm sm:text-base font-semibold text-foreground truncate">{selectedItem.name}</p>
-              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{selectedItem.title}</p>
+            <div className="flex flex-col gap-1 min-w-0">
+              <p className="truncate text-sm font-semibold text-[var(--foreground)]">{selectedItem.name}</p>
+              <p className="truncate font-mono text-xs text-[var(--muted-subtle)]">{selectedItem.title}</p>
             </div>
           </div>
         </div>

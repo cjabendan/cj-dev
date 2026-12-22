@@ -12,7 +12,7 @@ interface GroupedCompany {
 export default function ExperiencesPage() {
   const experiences = expData as unknown as ExperienceItem[];
 
-  const groupedExperiences = experiences
+  const groupedExperiences = [...experiences]
     .sort((a, b) => b.id - a.id)
     .reduce<GroupedCompany[]>((acc, item) => {
       const existing = acc.find((g) => g.company === item.company);
@@ -31,8 +31,11 @@ export default function ExperiencesPage() {
     }, []);
 
   return (
-    <div className="space-y-6 animate-fade-in mb-auto">
-      <h1 className="text-xl sm:text-2xl font-bold">Experiences</h1>
+    <div className="space-y-8 pb-12 mb-auto animate-fade-in">
+      <div className="space-y-2 border-b border-[var(--border)] pb-6">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--foreground)]">Experiences</h1>
+        <p className="text-sm text-[var(--muted)]">Chronological history of roles, teaching, and engineering work.</p>
+      </div>
 
       <div className="flex flex-col mb-14">
         {groupedExperiences.map((group, index) => {
@@ -41,29 +44,31 @@ export default function ExperiencesPage() {
 
           return (
             <div key={group.company} className="relative flex gap-4 sm:gap-6">
-              {/* Left Column */}
+              {/* Left Column: Logo + Vertical Timeline Line */}
               <div className="relative flex flex-col items-center shrink-0 self-stretch">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-[var(--background)] border border-gray-300 dark:border-gray-700 flex items-center justify-center text-xs sm:text-sm font-semibold text-black dark:text-white z-10">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center font-mono text-xs sm:text-sm font-semibold text-[var(--foreground)] z-10">
                   {group.logo || group.company.slice(0, 2).toUpperCase()}
                 </div>
                 {!isLast && (
-                  <div className="absolute bg-gray-200 dark:bg-gray-700 w-[0.5px] top-0 bottom-0 left-1/2 -translate-x-1/2 z-0" />
+                  <div className="absolute bg-[var(--border)] w-[1px] top-0 bottom-0 left-1/2 -translate-x-1/2 z-0" />
                 )}
               </div>
 
-              {/* Right Column */}
+              {/* Right Column: Company Info + Roles */}
               <div className="flex flex-col gap-6 pb-8 flex-1">
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold">{group.company}</h2>
-                  <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-400">
-                    {group.location && <span>{group.location}</span>}
-                  </div>
+                  <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">
+                    {group.company}
+                  </h2>
+                  {group.location && (
+                    <p className="font-mono text-xs sm:text-sm text-[var(--muted-subtle)]">{group.location}</p>
+                  )}
                 </div>
 
                 {/* Roles Container */}
                 <div
                   className={`flex flex-col gap-8 sm:gap-10 ${
-                    hasMultipleRoles ? "border-l border-gray-200/80 dark:border-gray-700 pl-6" : ""
+                    hasMultipleRoles ? "border-l border-[var(--border)] pl-6" : ""
                   }`}
                 >
                   {group.roles.map((exp) => (

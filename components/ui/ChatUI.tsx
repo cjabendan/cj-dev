@@ -70,7 +70,7 @@ export default function ChatUI() {
   };
 
   return (
-    <div className="flex flex-col h-full w-full bg-white dark:bg-[#111111] text-white font-sans overflow-hidden">
+    <div className="flex flex-col h-full w-full bg-(var(--surface)) text-white font-sans overflow-hidden">
       {/* Scrollable Message History Pane */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 text-sm custom-scrollbar">
         {messages.map((msg, idx) => (

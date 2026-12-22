@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
@@ -15,12 +15,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const sourceSerif4 = Source_Serif_4({
+  variable: "--font-source-serif-4",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Christian Abendan | Software Engineer",
     template: "%s | Christian Abendan",
   },
-  description: "Portfolio of Christian Abendan, a software engineer and a web/mobile developer specializing in React, Next.js, React Native (EXPO), and reactive modern applications.",
+  description:
+    "Portfolio of Christian Abendan, a software engineer and a web/mobile developer specializing in React, Next.js, React Native (EXPO), and reactive modern applications.",
   keywords: [
     "Christian Abendan",
     "Software Engineer",
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Christian Abendan" }],
   creator: "Christian Abendan",
-  metadataBase: new URL("https://cjabendan.is-a.dev"), 
+  metadataBase: new URL("https://cjabendan.is-a.dev"),
   openGraph: {
     title: "Christian Abendan | Software Engineer",
     description: "Explore the modern web architectures, full-stack systems, and applications built by Christian Abendan.",
@@ -43,7 +50,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png", 
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Christian Abendan",
@@ -66,13 +73,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif4.variable} h-full antialiased`}
     >
-      <body className="min-h-screen flex flex-col relative bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+      <body className="min-h-screen flex flex-col relative bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)]">
+      
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+          <div className="hero-dot-grid absolute -top-8 -right-8 h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] [mask-image:radial-gradient(circle_at_top_right,black_20%,transparent_70%)]" />
+          <div className="hero-dot-grid absolute -bottom-8 -left-8 h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] [mask-image:radial-gradient(circle_at_bottom_left,black_20%,transparent_70%)]" />
+        </div>
+
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ConvexClientProvider>
-            {children}
+            <div className="relative z-10 flex flex-1 flex-col">{children}</div>
             <BotWidget />
           </ConvexClientProvider>
         </ThemeProvider>

@@ -10,13 +10,11 @@ const SORTED_GALLERY = [...galleryData].sort((a, b) => b.id - a.id);
 
 export default function PersonalGallery() {
   const scrollRef = useRef<HTMLDivElement>(null);
-
   const [loadedImages, setLoadedImages] = useState<Record<number, boolean>>({});
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
       const scrollAmount = direction === "left" ? -scrollRef.current.clientWidth : scrollRef.current.clientWidth;
-
       scrollRef.current.scrollBy({
         left: scrollAmount,
         behavior: "smooth",
@@ -25,9 +23,12 @@ export default function PersonalGallery() {
   };
 
   return (
-    <section className="relative mt-6 px-4 w-full overflow-hidden">
-      <div className="flex items-center gap-8 mb-8">
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight">Personal Gallery</h2>
+    <section className="relative py-12 sm:py-14 overflow-hidden">
+      <div className="mb-7 flex items-baseline gap-3">
+        <span className="font-mono text-xs text-[var(--muted-subtle)]">07</span>
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          Personal Gallery
+        </h2>
       </div>
 
       <div className="relative w-full">
@@ -36,7 +37,7 @@ export default function PersonalGallery() {
 
         <div
           ref={scrollRef}
-          className="flex gap-2 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory scroll-smooth"
+          className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory scroll-smooth"
         >
           {SORTED_GALLERY.map((img, index) => {
             const isImgLoading = !loadedImages[img.id];
@@ -44,27 +45,26 @@ export default function PersonalGallery() {
             return (
               <div
                 key={img.id}
-                className="relative w-full h-[80vw] max-h-[450px] md:h-[162px] md:w-[162px] flex-shrink-0 overflow-hidden border border-gray-100 dark:border-gray-900 rounded-sm group snap-center sm:snap-start bg-muted"
+                className="group relative h-[75vw] max-h-[380px] w-full md:h-[180px] md:w-[180px] shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] snap-center sm:snap-start transition-colors duration-150 hover:border-[var(--foreground)]"
               >
-                {/* Skeleton Loader */}
-                {isImgLoading && <Skeleton className="absolute inset-0 w-full h-full rounded-none z-10" />}
+                {isImgLoading && <Skeleton className="absolute inset-0 z-10 h-full w-full rounded-none" />}
                 <Image
                   src={`/images/gallery/${img.src}`}
                   alt={img.alt}
                   fill
                   priority={index < 2}
-                  sizes="(max-width: 640px) 100vw, 162px"
+                  sizes="(max-width: 640px) 100vw, 180px"
                   onLoad={() => setLoadedImages((prev) => ({ ...prev, [img.id]: true }))}
-                  className={`object-cover transition-all duration-500 ease-out group-hover:scale-[1.02] ${
+                  className={`object-cover grayscale-[20%] transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:scale-[1.02] ${
                     isImgLoading ? "opacity-0" : "opacity-100"
                   }`}
                 />
                 <div
-                  className={`absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 sm:p-3 pointer-events-none z-20 ${
+                  className={`pointer-events-none absolute inset-0 z-20 flex items-end bg-gradient-to-t from-black/80 via-transparent to-transparent p-3 opacity-100 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
                     isImgLoading ? "hidden" : "flex"
                   }`}
                 >
-                  <span className="text-xs sm:text-[10px] font-mono text-gray-300 tracking-wide line-clamp-2">
+                  <span className="font-mono text-[11px] text-neutral-200 line-clamp-2">
                     {img.alt}
                   </span>
                 </div>

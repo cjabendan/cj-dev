@@ -1,38 +1,29 @@
-import React from "react";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Banner() {
   return (
-    <div className="w-full px-4 pt-2 sm:pt-3 animate-fade-in">
-      <a
-        href="https://zcal.co/cjabendan"
-        target="_blank"
-        className="group relative flex flex-col gap-1.5 sm:gap-2 p-3.5 rounded-sm bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-700 hover:from-violet-600 hover:via-purple-600 hover:to-fuchsia-700 text-white shadow-lg shadow-purple-950/20 transition-all duration-300 overflow-hidden"
-      >
-        {/* Grid Overlay */}
-        <div
-          className="absolute inset-0 opacity-8 pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-            backgroundSize: "12px 12px",
-          }}
-        />
+    <a
+      href="https://zcal.co/cjabendan"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative flex flex-col gap-1.5 overflow-hidden rounded-2xl border border-[var(--foreground)] bg-[var(--foreground)] p-4 text-[var(--background)] transition-all duration-200 hover:opacity-95"
+    >
+      {/* Corner-anchored dot-grid texture matching RootLayout */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="hero-dot-grid absolute -top-6 -right-6 h-36 w-36 sm:h-44 sm:w-44 [mask-image:radial-gradient(circle_at_top_right,black_20%,transparent_70%)]" />
+        <div className="hero-dot-grid absolute -bottom-6 -left-6 h-36 w-36 sm:h-44 sm:w-44 [mask-image:radial-gradient(circle_at_bottom_left,black_20%,transparent_70%)]" />
+      </div>
 
-        {/* Ambient Top Right Glow */}
-        <div className="absolute -top-10 -right-10 w-28 h-28 bg-fuchsia-400/25 rounded-full blur-xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
-        <div className="relative z-10 flex items-center justify-between">
-          <span className="text-sm font-bold tracking-wider text-white/90 uppercase">
-            AVAILABLE FOR HIRE
-          </span>
-          <div className="flex items-center gap-1 text-xs font-semibold text-white/90 group-hover:text-white group-hover:underline">
-            <span className="block sm:hidden">Let&apos;s Talk</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-        </div>
-        <p className="relative z-10 text-xs text-white font-normal leading-snug">
-          I&apos;m open for freelance projects, full-stack web/mobile apps.
-        </p>
-      </a>
-    </div>
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="font-mono text-xs font-bold uppercase tracking-widest">Available for Hire</span>
+        <span className="inline-flex items-center gap-1 font-mono text-xs">
+          <span className="underline">Let&apos;s Talk</span>
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      </div>
+      <p className="relative z-10 text-xs sm:text-sm opacity-85 leading-relaxed">
+        Open for projects, full-stack web &amp; mobile applications, and project consultation.
+      </p>
+    </a>
   );
 }

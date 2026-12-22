@@ -1,34 +1,27 @@
 import ProjectCard, { type Project } from "@/components/cards/ProjectCard";
 import projects from "@/data/projects.json";
-import techStack from "@/data/tech-stack.json";
 
 const displayedProjects = [...projects].sort((a, b) => b.id - a.id) as Project[];
 
-const TECH_ICON_MAP = techStack.reduce(
-  (acc, category) => {
-    category.skills.forEach((skill) => {
-      acc[skill.name] = skill.icon;
-    });
-    return acc;
-  },
-  {} as Record<string, string>,
-);
-
-export default function Projects() {
+export default function ProjectsPage() {
   return (
-    <div className="space-y-6 animate-fade-in mb-auto">
-      <h1 className="text-xl sm:text-2xl font-bold">Projects</h1>
+    <div className="space-y-8 pb-12">
+      <div className="space-y-2 border-b border-[var(--border)] pb-6">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--foreground)]">
+          Projects
+        </h1>
+        <p className="text-sm text-[var(--muted)]">
+          Selected web, mobile, and desktop applications.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-24">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {displayedProjects.map((project, index) => (
           <ProjectCard
             key={project.id}
             project={project}
-            techIconMap={TECH_ICON_MAP}
-            priority={index < 3}
-            titleClassName="font-bold text-base sm:text-lg"
-            descriptionClassName="text-sm sm:text-base"
-            iconClassName="w-4 h-4"
+            index={index}
+            priority={index < 2}
           />
         ))}
       </div>
