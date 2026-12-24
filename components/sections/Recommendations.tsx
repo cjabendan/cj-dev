@@ -48,7 +48,7 @@ export default function Recommendations() {
   const skeletonCount = Math.min(maxItems > 5 ? 3 : maxItems, SKELETON_KEYS.length);
 
   return (
-    <section className="py-12 sm:py-14" id="recommendations">
+    <section className="py-12 sm:py-14 " id="recommendations">
       <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-[var(--border)] pb-8">
         <div className="flex items-baseline gap-3">
           <span className="font-mono text-xs text-[var(--muted-subtle)]">06</span>

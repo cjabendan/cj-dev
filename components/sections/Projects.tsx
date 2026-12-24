@@ -12,7 +12,7 @@ import {
   Terminal,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { Project } from "@/components/cards/ProjectCard";
 import projectsData from "@/data/projects.json";
 
@@ -20,6 +20,8 @@ type FeaturedProject = Project & {
   main?: boolean;
   icon?: string;
 };
+
+type Slot = "left" | "center" | "right";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Database,
@@ -36,8 +38,20 @@ const FEATURED_PROJECTS = [...projects].filter((project) => Boolean(project.feat
 const DEFAULT_MAIN_PROJECT = FEATURED_PROJECTS.find((project) => Boolean(project.main)) ?? FEATURED_PROJECTS[0];
 
 const INITIAL_SHOWCASE = DEFAULT_MAIN_PROJECT
-  ? [DEFAULT_MAIN_PROJECT, ...FEATURED_PROJECTS.filter((project) => project.id !== DEFAULT_MAIN_PROJECT.id)].slice(0, 3)
+  ? (() => {
+      const others = FEATURED_PROJECTS.filter((project) => project.id !== DEFAULT_MAIN_PROJECT.id).slice(0, 2);
+      if (others.length < 2) return [];
+      return [others[0], DEFAULT_MAIN_PROJECT, others[1]];
+    })()
   : [];
+
+const SLOT_CLASSES: Record<Slot, string> = {
+  left: "z-0 w-[132px] sm:w-72 min-h-[168px] sm:min-h-[210px] -translate-x-[108px] sm:-translate-x-[235px] -rotate-6 scale-95 border-[var(--border)] opacity-65 shadow-sm hover:z-20 hover:-translate-y-2 hover:scale-[1.0] hover:-rotate-3 hover:border-[var(--foreground)] hover:opacity-100 cursor-pointer p-3 sm:p-5",
+  center:
+    "z-10 w-[190px] sm:w-72 min-h-[205px] sm:min-h-[250px] translate-x-0 rotate-0 scale-100 border-[var(--border-strong)] opacity-100 shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:-translate-y-1 hover:border-[var(--foreground)] p-3.5 sm:p-6",
+  right:
+    "z-0 w-[132px] sm:w-72 min-h-[168px] sm:min-h-[210px] translate-x-[108px] sm:translate-x-[235px] rotate-6 scale-95 border-[var(--border)] opacity-65 shadow-sm hover:z-20 hover:-translate-y-2 hover:scale-[1.0] hover:rotate-3 hover:border-[var(--foreground)] hover:opacity-100 cursor-pointer p-3 sm:p-5",
+};
 
 function ProjectLogo({
   name,
@@ -49,12 +63,15 @@ function ProjectLogo({
   size?: "sm" | "md";
 }) {
   const Icon = (name && ICON_MAP[name]) || Folder;
-  const dims = size === "md" ? "h-11 w-11 rounded-xl" : "h-9 w-9 rounded-lg";
-  const iconDims = size === "md" ? "h-5 w-5" : "h-4 w-4";
+  const dims =
+    size === "md"
+      ? "h-8 w-8 rounded-lg sm:h-11 sm:w-11 sm:rounded-xl"
+      : "h-7 w-7 rounded-md sm:h-9 sm:w-9 sm:rounded-lg";
+  const iconDims = size === "md" ? "h-4 w-4 sm:h-5 sm:w-5" : "h-3.5 w-3.5 sm:h-4 sm:w-4";
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center border ${dims} ${
+      className={`inline-flex shrink-0 items-center justify-center border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${dims} ${
         inverted
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"
@@ -67,24 +84,14 @@ function ProjectLogo({
 }
 
 export default function Projects() {
-  const [activeCenterId, setActiveCenterId] = useState<number | null>(DEFAULT_MAIN_PROJECT?.id ?? null);
+  const [activeIndex, setActiveIndex] = useState(1);
 
-  const { leftProject, centerProject, rightProject } = useMemo(() => {
-    if (INITIAL_SHOWCASE.length < 3) {
-      return { leftProject: null, centerProject: null, rightProject: null };
-    }
-
-    const center = INITIAL_SHOWCASE.find((project) => project.id === activeCenterId) ?? INITIAL_SHOWCASE[0];
-    const sides = INITIAL_SHOWCASE.filter((project) => project.id !== center.id);
-
-    return {
-      leftProject: sides[0],
-      centerProject: center,
-      rightProject: sides[1],
-    };
-  }, [activeCenterId]);
-
-  const centerLink = centerProject?.url || centerProject?.code || null;
+  const getSlot = (index: number): Slot => {
+    const diff = (index - activeIndex + 3) % 3;
+    if (diff === 0) return "center";
+    if (diff === 1) return "right";
+    return "left";
+  };
 
   return (
     <section className="py-12 sm:py-14" id="projects">
@@ -105,110 +112,117 @@ export default function Projects() {
         </Link>
       </div>
 
-      {leftProject && centerProject && rightProject && (
-        <div className="relative flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-0 py-10 overflow-hidden">
-          {/* Left Card */}
-          <button
-            type="button"
-            onClick={() => setActiveCenterId(leftProject.id)}
-            aria-label={`Focus ${leftProject.title}`}
-            aria-pressed={false}
-            className="group flex flex-col justify-between w-full sm:w-72 min-h-[210px] sm:-rotate-6 sm:translate-x-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left opacity-80 sm:opacity-65 shadow-sm transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.03] sm:hover:rotate-[-3deg] hover:border-[var(--foreground)] hover:opacity-100 cursor-pointer"
-          >
-            <div>
-              <div className="mb-3.5 flex flex-wrap gap-1.5">
-                <span className="inline-flex rounded-full bg-[var(--foreground)] px-2.5 py-0.5 font-mono text-[10px] uppercase text-[var(--background)]">
-                  {leftProject.mainType ?? leftProject.type}
-                </span>
-              </div>
+      {INITIAL_SHOWCASE.length === 3 && (
+        <div className="relative flex h-[270px] sm:h-[330px] w-full items-center justify-center overflow-hidden">
+          {INITIAL_SHOWCASE.map((project, index) => {
+            const slot = getSlot(index);
+            const isCenter = slot === "center";
+            const isRight = slot === "right";
+            const projectLink = project.url || project.code || null;
 
-              <div className="flex items-center gap-3">
-                <ProjectLogo name={leftProject.icon} size="sm" />
-                <p className="font-mono text-sm font-medium text-[var(--foreground)] truncate">{leftProject.title}</p>
-              </div>
+            const cardBody = (
+              <>
+                <div>
+                  <div className="mb-2 sm:mb-3.5 flex flex-wrap items-center gap-1 sm:gap-1.5">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 sm:px-2.5 py-0.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--background)] transition-colors duration-300 ${
+                        isRight ? "bg-[var(--muted)]" : "bg-[var(--foreground)]"
+                      }`}
+                    >
+                      {project.mainType ?? project.type}
+                    </span>
 
-              <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] line-clamp-3">{leftProject.description}</p>
-            </div>
-          </button>
+                    {isCenter && project.tech[0] && (
+                      <span className="inline-flex items-center rounded-full border border-[var(--border)] px-1.5 sm:px-2 py-0.5 font-mono text-[9px] sm:text-[10px] uppercase text-[var(--muted)] transition-opacity duration-300">
+                        {project.tech[0]}
+                      </span>
+                    )}
+                  </div>
 
-          {/* Center (Main / Active) Card */}
-          <div className="group relative z-10 flex flex-col justify-between w-full sm:w-72 min-h-[250px] rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--foreground)]">
-            <div>
-              <div className="mb-4 flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center rounded-full bg-[var(--foreground)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--background)]">
-                  {centerProject.mainType ?? centerProject.type}
-                </span>
-                {centerProject.tech[0] && (
-                  <span className="inline-flex items-center rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] uppercase text-[var(--muted)]">
-                    {centerProject.tech[0]}
-                  </span>
-                )}
-              </div>
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <ProjectLogo name={project.icon} size={isCenter ? "md" : "sm"} inverted={isCenter} />
+                    <p
+                      className={`font-mono font-medium text-[var(--foreground)] truncate transition-all duration-300 ${
+                        isCenter ? "text-xs sm:text-base" : "text-xs sm:text-sm"
+                      }`}
+                    >
+                      {project.title}
+                    </p>
+                  </div>
 
-              <div className="flex items-center gap-3.5">
-                <ProjectLogo name={centerProject.icon} size="md" inverted />
-                <p className="font-mono text-base font-medium text-[var(--foreground)] truncate">
-                  {centerProject.title}
-                </p>
-              </div>
+                  <p
+                    className={`mt-2 sm:mt-3 leading-relaxed text-[var(--muted)] transition-all duration-300 ${
+                      isCenter
+                        ? "text-[11px] sm:text-sm line-clamp-3"
+                        : "text-[11px] sm:text-xs line-clamp-2 sm:line-clamp-3"
+                    }`}
+                  >
+                    {project.description}
+                  </p>
+                </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] line-clamp-3">
-                {centerProject.description}
-              </p>
-            </div>
-
-            {centerLink && (
-              <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-3.5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted-subtle)]">
-                  {centerProject.tech.slice(0, 2).join(" · ")}
-                </span>
-                <a
-                  href={centerLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 font-mono text-[10px] text-[var(--foreground)] transition-colors duration-150 hover:border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+                <div
+                  className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isCenter && projectLink
+                      ? "grid-rows-[1fr] opacity-100 mt-3 sm:mt-5"
+                      : "grid-rows-[0fr] opacity-0 mt-0"
+                  }`}
                 >
-                  {centerProject.url ? (
-                    <>
-                      <span>Live</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </>
-                  ) : (
-                    <>
-                      <CodeXml className="h-3 w-3" />
-                      <span>Code</span>
-                    </>
-                  )}
-                </a>
-              </div>
-            )}
-          </div>
+                  <div className="overflow-hidden">
+                    {projectLink && (
+                      <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 sm:pt-3.5">
+                        <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[var(--muted-subtle)] truncate">
+                          {project.tech.slice(0, 2).join(" · ")}
+                        </span>
+                        <a
+                          href={projectLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={isCenter ? 0 : -1}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-2 sm:px-3 py-0.5 sm:py-1 font-mono text-[9px] sm:text-[10px] text-[var(--foreground)] transition-colors duration-150 hover:border-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
+                        >
+                          {project.url ? (
+                            <>
+                              <span>Live</span>
+                              <ArrowUpRight className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                            </>
+                          ) : (
+                            <>
+                              <CodeXml className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+                              <span>Code</span>
+                            </>
+                          )}
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            );
 
-          {/* Right Card */}
-          <button
-            type="button"
-            onClick={() => setActiveCenterId(rightProject.id)}
-            aria-label={`Focus ${rightProject.title}`}
-            aria-pressed={false}
-            className="group flex flex-col justify-between w-full sm:w-72 min-h-[210px] sm:rotate-6 sm:-translate-x-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-left opacity-80 sm:opacity-65 shadow-sm transition-all duration-300 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.03] sm:hover:rotate-[3deg] hover:border-[var(--foreground)] hover:opacity-100 cursor-pointer"
-          >
-            <div>
-              <div className="mb-3.5 flex flex-wrap gap-1.5">
-                <span className="inline-flex rounded-full bg-[var(--muted)] px-2.5 py-0.5 font-mono text-[10px] uppercase text-[var(--background)]">
-                  {rightProject.mainType ?? rightProject.type}
-                </span>
-              </div>
+            const sharedClassName = `group absolute flex flex-col justify-between rounded-xl sm:rounded-2xl border bg-[var(--surface)] text-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${SLOT_CLASSES[slot]}`;
 
-              <div className="flex items-center gap-3">
-                <ProjectLogo name={rightProject.icon} size="sm" />
-                <p className="font-mono text-sm font-medium text-[var(--foreground)] truncate">{rightProject.title}</p>
-              </div>
+            if (!isCenter) {
+              return (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Focus ${project.title}`}
+                  className={sharedClassName}
+                >
+                  {cardBody}
+                </button>
+              );
+            }
 
-              <p className="mt-3 text-xs leading-relaxed text-[var(--muted)] line-clamp-3">
-                {rightProject.description}
-              </p>
-            </div>
-          </button>
+            return (
+              <div key={project.id} className={sharedClassName}>
+                {cardBody}
+              </div>
+            );
+          })}
         </div>
       )}
     </section>

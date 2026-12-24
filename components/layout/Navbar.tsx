@@ -1,10 +1,12 @@
 "use client";
 
-import { ArrowUpRight, Award, Briefcase, Cpu, FolderGit2, Mail, Menu, User, X } from "lucide-react";
+import { ArrowUpRight, Award, Briefcase, Cpu, FolderGit2, Mail, Menu, MessageSquare, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useChatOverlay } from "@/components/providers/ChatProvider";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import contactData from "@/data/contact.json";
 
 const NAV_ITEMS = [
   { id: "about", label: "About", href: "/#about", icon: User },
@@ -17,7 +19,9 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { isOpen: isChatOpen, openChat } = useChatOverlay();
   const [activeId, setActiveId] = useState<string>("about");
+  const emailContact = contactData.find((c) => c.platform === "Email");
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -102,6 +106,17 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setOpenForPath(null);
+                openChat();
+              }}
+              aria-label="Open chat with Christian"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] transition-[border-color,transform] duration-150 hover:border-[var(--foreground)] hover:bg-[var(--surface-hover)] cursor-pointer"
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+            </button>
             <ThemeToggle />
             <button
               type="button"
@@ -152,6 +167,22 @@ export default function Navbar() {
                   </li>
                 );
               })}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenForPath(null);
+                    openChat();
+                  }}
+                  className="flex w-full items-center justify-between py-3 text-sm text-[var(--muted)] transition-colors duration-150 hover:text-[var(--foreground)] cursor-pointer"
+                >
+                  <span className="flex items-center gap-3">
+                    <MessageSquare className="h-4 w-4 text-[var(--muted-subtle)]" />
+                    <span>Chat with Christian</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--muted-subtle)]" />
+                </button>
+              </li>
             </ul>
           </nav>
         )}
@@ -160,17 +191,17 @@ export default function Navbar() {
       {/* DESKTOP / WEB SIDEBAR (>= lg) */}
       <aside
         aria-label="Sidebar navigation"
-        className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:justify-between bg-[var(--background)] px-6 py-10"
+        className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:justify-between bg-transparent px-6 py-10"
       >
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-6">
           {/* Wordmark */}
-          <Link href="/" className="group flex flex-col gap-1 transition-opacity duration-150 hover:opacity-80">
+          <Link href="/" className="group flex flex-col gap-1 pb-4 transition-opacity duration-150 hover:opacity-80">
             <span className="text-sm font-semibold tracking-tight text-[var(--foreground)]">Christian Abendan</span>
           </Link>
 
           {/* Vertical Navigation */}
-          <nav aria-label="Primary">
-            <ul className="flex flex-col gap-1">
+          <nav aria-label="Primary" className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-1 border-b border-[var(--border)] pb-4">
               {NAV_ITEMS.map((item) => {
                 const active = isItemActive(item);
                 const Icon = item.icon;
@@ -179,7 +210,7 @@ export default function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setActiveId(item.id)}
-                      className={`group flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-all duration-150 ${
+                      className={`group flex items-center justify-between rounded-lg px-3 py-2 text-xs transition-transform duration-150 ${
                         active
                           ? "bg-[var(--foreground)] font-medium text-[var(--background)]"
                           : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
@@ -187,7 +218,7 @@ export default function Navbar() {
                     >
                       <span className="flex items-center gap-2.5">
                         <Icon
-                          className={`h-3.5 w-3.5 transition-colors duration-150 ${
+                          className={`h-3.5 w-3.5 ${
                             active ? "opacity-90" : "text-[var(--muted-subtle)] group-hover:text-[var(--foreground)]"
                           }`}
                         />
@@ -198,6 +229,29 @@ export default function Navbar() {
                   </li>
                 );
               })}
+            </ul>
+
+            <ul className="flex flex-col gap-1 border-b border-[var(--border)] pb-4">
+              <li>
+                <button
+                  type="button"
+                  onClick={openChat}
+                  className={`group flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition-transform duration-150 cursor-pointer ${
+                    isChatOpen
+                      ? "bg-[var(--foreground)] font-medium text-[var(--background)]"
+                      : "text-[var(--muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <MessageSquare
+                      className={`h-3.5 w-3.5 ${
+                        isChatOpen ? "opacity-90" : "text-[var(--muted-subtle)] group-hover:text-[var(--foreground)]"
+                      }`}
+                    />
+                    <span>Chat with CJ</span>
+                  </span>
+                </button>
+              </li>
             </ul>
           </nav>
         </div>
@@ -213,11 +267,24 @@ export default function Navbar() {
             <span>View Resume</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[var(--muted)]" />
           </a>
-
           <div className="flex items-center justify-between px-1">
             <span className="font-mono text-[11px] text-[var(--muted-subtle)]">Theme</span>
             <ThemeToggle />
           </div>
+
+          {emailContact && (
+            <div className="space-y-2 border-t border-[var(--border)] pt-4 px-1">
+              <p className="text-[11px] leading-relaxed text-[var(--muted-subtle)]">
+                Have a project in mind? Reach out to me at
+              </p>
+              <a
+                href={emailContact.link}
+                className="block truncate font-mono text-[11px] text-[var(--foreground)] transition-opacity duration-150 hover:opacity-75"
+              >
+                {emailContact.subLabel}
+              </a>
+            </div>
+          )}
         </div>
       </aside>
     </>

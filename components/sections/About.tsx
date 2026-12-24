@@ -14,13 +14,12 @@ export default function About() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-7 flex flex-col gap-5">
           <p className="text-sm sm:text-base leading-[1.7] text-[var(--muted)]">
-            I am an aspiring full-stack software engineer focused on building robust web and mobile applications. My
-            current expertise centers on modern frameworks and tools, and I am actively expanding my capabilities into
-            deep backend architectures.
+            Focused on building reliable systems and teaching programming fundamentals—turning core logic into clean,
+            practical software while sharpening backend architecture.
           </p>
           <p className="text-sm sm:text-base leading-[1.7] text-[var(--muted)]">
-            I am driven by a passion for solving complex technical challenges and turning intricate logic into smooth
-            user experiences, continuously learning best practices to build clean, efficient codebases.
+            Open to opportunities where thoughtful applications can keep shipping, real technical problems get solved,
+            and engineering teams grow together. 
           </p>
           <div className="pt-2">
             <Banner />

@@ -14,7 +14,7 @@
   --border-strong: #d4d4d4;
   --accent: #0a0a0a;
   --accent-foreground: #ffffff;
-  --dot-color: rgba(10, 10, 10, 0.045);
+  --dot-color: rgba(10, 10, 10, 0.16);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -33,7 +33,7 @@
   --border-strong: #404040;
   --accent: #fafafa;
   --accent-foreground: #0a0a0a;
-  --dot-color: rgba(250, 250, 250, 0.045);
+  --dot-color: rgba(250, 250, 250, 0.14);
 }
 
 @theme inline {
@@ -56,7 +56,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior-y: none;
-  transition: background-color 180ms ease, color 180ms ease;
 }
 
 h1, h2, h3, h4 {
@@ -69,7 +68,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-dot-grid {
-  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot-color) 1.25px, transparent 1.25px);
   background-size: 20px 20px;
 }
 

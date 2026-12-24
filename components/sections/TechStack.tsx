@@ -21,7 +21,6 @@ const INVERT_IN_DARK = new Set(["GitHub", "Expo"]);
 export default function TechStack() {
   const groups = techData as TechGroup[];
 
-  
   const allSkills = groups.flatMap((g) => g.skills);
   const byCategory = (category: string) =>
     groups.find((g) => g.category.toLowerCase().includes(category))?.skills ?? [];
@@ -49,7 +48,6 @@ export default function TechStack() {
   takeUnique(backendPool, 4);
   takeUnique(toolPool, 2);
 
-  // Fallback if tech-stack.json categories are named differently
   if (mixedSkills.length < 12) {
     takeUnique(allSkills, 12 - mixedSkills.length);
   }
@@ -72,10 +70,12 @@ export default function TechStack() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {mixedSkills.map((skill) => (
+        {mixedSkills.map((skill, index) => (
           <div
             key={skill.name}
-            className="flex items-center gap-2 rounded-sm border border-[var(--border)] bg-transparent px-4 py-2 transition-colors duration-150 hover:border-[var(--foreground)] hover:bg-[var(--surface)]"
+            className={`${
+              index >= 6 ? "hidden sm:flex" : "flex"
+            } items-center gap-2 rounded-sm border border-[var(--border)] bg-transparent px-4 py-2 transition-colors duration-150 hover:border-[var(--foreground)] hover:bg-[var(--surface)]`}
           >
             <Image
               src={skill.icon}

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { ChatProvider } from "@/components/providers/ChatProvider";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
-import BotWidget from "@/components/ui/BotWidget";
+import ChatOverlay from "@/components/ui/ChatOverlay";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -80,14 +81,16 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col relative bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)]">
       
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          <div className="hero-dot-grid absolute -top-8 -right-8 h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] [mask-image:radial-gradient(circle_at_top_right,black_20%,transparent_70%)]" />
-          <div className="hero-dot-grid absolute -bottom-8 -left-8 h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] [mask-image:radial-gradient(circle_at_bottom_left,black_20%,transparent_70%)]" />
+          <div className="hero-dot-grid absolute -top-6 -right-6 h-[420px] w-[420px] sm:h-[360px] sm:w-[400px] [mask-image:radial-gradient(circle_at_top_right,black_35%,transparent_75%)]" />
+          <div className="hero-dot-grid absolute -bottom-6 -left-6 h-[420px] w-[420px] sm:h-[360px] sm:w-[400px] [mask-image:radial-gradient(circle_at_bottom_left,black_35%,transparent_75%)]" />
         </div>
 
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <ConvexClientProvider>
-            <div className="relative z-10 flex flex-1 flex-col">{children}</div>
-            <BotWidget />
+            <ChatProvider>
+              <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+              <ChatOverlay />
+            </ChatProvider>
           </ConvexClientProvider>
         </ThemeProvider>
       </body>
